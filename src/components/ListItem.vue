@@ -1,10 +1,6 @@
 <template>
   <article class="media box">
     <div class="media-left score-box" v-if="show_score">
-      <!-- This is the section where Elliott embeds an ERROR statement 
-      <v-alert type="error">
-        ERROR!
-      </v-alert> -->
       <p>
         <span class="score">{{ score }}</span>
       </p>
@@ -38,12 +34,32 @@ import { Flags } from '../utils/flag'
 
 export default {
   props: {
-    title: String,
-    user: String,
-    link: String,
-    comment_link: String,
-    score: Number,
-    comment_count: Number
+    title: {
+      type: String,
+      required: true,
+      default: 'Untitled'
+    },
+    user: {
+      type: String,
+      required: true,
+      default: 'anonymous'
+    },
+    link: {
+      type: String,
+      default: '#'
+    },
+    comment_link: {
+      type: String,
+      default: '#'
+    },
+    score: {
+      type: Number,
+      default: 0
+    },
+    comment_count: {
+      type: Number,
+      default: 0
+    }
   },
   data () {
     return {
